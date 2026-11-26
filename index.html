@@ -76,6 +76,10 @@ body.hidenotes .mn{display:none}
 .exp{color:#c7c9d4;margin-top:12px}
 .muted{color:var(--mute);font-size:14px}
 .view{display:none}.view.on{display:block}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 26px}
+.lk{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lk:hover{border-color:var(--teal)}.lk span{display:block;color:var(--mute);font-size:14px}.lk b{display:block;color:var(--teal);overflow-wrap:anywhere;margin-top:2px}
+.about{max-width:68ch}.about h3{font-size:22px;margin:24px 0 8px}.about p,.about li{color:#d6d3cb}.about li{margin:.4em 0}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:22px}
 .pick button{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}
 .pick button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -108,7 +112,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </header>
 
 <nav><div class="tabs" role="tablist">
-  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#notes">My notes</a>
+  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#notes">My notes</a><a href="#about">About</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -144,6 +148,33 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     <p class="muted" style="margin-top:0">Everything you've written under each section, in one place. Notes stay in this browser only.</p>
     <div id="allnotes"></div>
     <div class="row"><button class="btn pri" id="copy">Copy all notes</button><span class="muted" id="copied"></span></div>
+  </section>
+  <section class="view" id="v-about">
+    <h2 style="font-size:32px;margin-bottom:10px">About this app</h2>
+    <div class="links">
+      <a class="lk" href="https://tonyparker1964.github.io/black-goo-study-app/" target="_blank" rel="noopener"><span>Open the app on the web</span><b>tonyparker1964.github.io/black-goo-study-app</b></a>
+      <a class="lk" href="https://github.com/tonyparker1964/black-goo-study-app" target="_blank" rel="noopener"><span>Source code on GitHub</span><b>github.com/tonyparker1964/black-goo-study-app</b></a>
+    </div>
+    <div class="about">
+      <h3>What it is</h3>
+      <p>Black Goo Study is a study companion for two talks by Harald Kautz-Vella, a German researcher who describes himself as an independent scientific researcher. It turns each long talk into short sections you can read, search, tick off and take notes on, with a link from every section straight to that moment in the video.</p>
+      <h3>The talks</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=gc7eyPLe8X0" target="_blank" rel="noopener">Talk 1 · Prague</a>: "Black Programmable Matter – Black Goo, NWO-Agenda", From Illusion To Reality conference, Lucerna Great Hall, Prague, 23 July 2016 (1 h 45 min).</li>
+        <li><a href="https://www.youtube.com/watch?v=u3dIOgYyCl0" target="_blank" rel="noopener">Talk 2 · Demons and AI</a>: "Black Goo – Demons, A.I, Quantum Computing, Ley Lines", uploaded by Starseed Videos in January 2018 (1 h 1 min).</li>
+      </ul>
+      <h3>How it's written</h3>
+      <p>Every section is a plain-language paraphrase of what Harald says, marked "Per Harald Kautz-Vella". The app presents his ideas; it doesn't claim they're true. Where a claim touches documented events or established science, a short mainstream note gives that context. Turn the notes off with "Show mainstream notes" on the talks tab.</p>
+      <h3>How to study with it</h3>
+      <ul>
+        <li><b>The talks:</b> pick a talk, read a section, tap the time to watch that part, then tick "Studied" and add notes.</li>
+        <li><b>Key terms:</b> flip cards for his vocabulary.</li>
+        <li><b>His timeline:</b> his version of history across both talks, each event tagged with its talk.</li>
+        <li><b>Quiz:</b> check what you remember of what he says.</li>
+        <li><b>My notes:</b> all your notes in one place, ready to copy.</li>
+      </ul>
+      <p class="muted">Your notes and progress are saved only in the browser you use; they aren't uploaded anywhere. Made by Ether.</p>
+    </div>
   </section>
 </div></main>
 
@@ -323,7 +354,7 @@ function notesText(){return noted().map(x=>`${x.T.name} · ${ts(x.s[0])} ${x.s[1
 function renderNotes(){const N=noted();$('#allnotes').innerHTML=N.length?N.map(x=>`<div class="sec"><a class="t" href="${yt(x.T,x.s[0])}" target="_blank" rel="noopener">▶ ${ts(x.s[0])}</a><div><div class="per">${esc(x.T.name)}</div><h3>${esc(x.s[1])}</h3><p style="white-space:pre-wrap;margin:0">${esc(x.n)}</p></div></div>`).join(''):'<p class="muted">No notes yet. Write under any section in "The talks" and it shows up here.</p>'}
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(notesText()||'No notes yet');$('#copied').textContent='Copied'}catch(e){$('#copied').textContent='Copy was blocked here; select the text and copy instead.'}});
 
-const views=['talk','terms','timeline','quiz','notes'];
+const views=['talk','terms','timeline','quiz','notes','about'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'talk';
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

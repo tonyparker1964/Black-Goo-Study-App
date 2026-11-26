@@ -15,6 +15,10 @@ A single-page study guide to two talks by Harald Kautz-Vella. Each talk is broke
 
 Notes, progress and settings are saved in the browser (localStorage) only.
 
+## Live app
+
+https://tonyparker1964.github.io/black-goo-study-app/ (works once GitHub Pages is on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`)
+
 ## Run it
 
 Open `index.html` in any browser. There's no build step and nothing to install.
