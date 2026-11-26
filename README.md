@@ -13,9 +13,10 @@ A single-page study guide to four talks and interviews with Harald Kautz-Vella. 
 - **Key terms:** flip cards.
 - **His timeline:** events in the order Harald tells them, each tagged with its talk.
 - **Quiz:** 24 questions on what he says.
+- **Transcripts:** load the talks' `.txt` transcript files (the `(00:01) text` format) to read them in full, sorted under each section, with timestamps and search. Transcripts are not stored in this repo; they stay in your browser.
 - **My notes:** every section note in one place, with a Copy button.
 
-Notes, progress and settings are saved in the browser (localStorage) only.
+Notes, progress, settings and loaded transcripts are saved in the browser (localStorage) only.
 
 ## Live app
 

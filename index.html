@@ -76,6 +76,18 @@ body.hidenotes .mn{display:none}
 .exp{color:#c7c9d4;margin-top:12px}
 .muted{color:var(--mute);font-size:14px}
 .view{display:none}.view.on{display:block}
+.load{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.load b{display:block;font-family:Syne,sans-serif;font-size:19px}.load span{display:block;margin-top:2px}
+label.btn{display:inline-flex;align-items:center}
+.txs h3{font-size:21px;margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.txs h3 a{font:600 15px Inter,sans-serif;color:var(--acc);text-decoration:none;margin-right:10px}
+.txp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;margin:0 0 10px;max-width:78ch}
+.txp a{font-size:14px;color:var(--teal);text-decoration:none;white-space:nowrap;padding-top:2px}
+.txp p{margin:0;color:#d6d3cb}
+mark{background:#ff3f8e55;color:var(--ink);border-radius:3px}
+details.txd{margin-top:12px}details.txd summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}
+details.txd .txp{grid-template-columns:60px minmax(0,1fr)}
+@media(max-width:600px){.txp{grid-template-columns:1fr;gap:0}}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 26px}
 .lk{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .lk:hover{border-color:var(--teal)}.lk span{display:block;color:var(--mute);font-size:14px}.lk b{display:block;color:var(--teal);overflow-wrap:anywhere;margin-top:2px}
@@ -112,7 +124,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </header>
 
 <nav><div class="tabs" role="tablist">
-  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#notes">My notes</a><a href="#about">About</a>
+  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#transcripts">Transcripts</a><a href="#notes">My notes</a><a href="#about">About</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -141,6 +153,19 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
   <section class="view" id="v-quiz">
     <div class="q" id="q"></div>
+  </section>
+
+  <section class="view" id="v-transcripts">
+    <div class="pick" id="pick2" role="group" aria-label="Choose a talk"></div>
+    <div class="load">
+      <div><b>Load transcripts</b><span class="muted">Choose one or more .txt transcript files (the "(00:01) text" format). The app works out which talk each belongs to. They're kept in this browser only and never uploaded.</span></div>
+      <div class="row" style="margin-top:8px"><label class="btn pri" for="txfile">Choose files</label><input type="file" id="txfile" accept=".txt,text/plain" multiple hidden>
+      <button class="btn" id="pastebtn" type="button">Paste text instead</button></div>
+      <div id="pastebox" hidden><textarea id="pastetx" rows="5" placeholder="Paste a transcript here"></textarea><div class="row"><button class="btn pri" id="pasteadd" type="button">Add to the selected talk</button></div></div>
+      <p class="muted" id="txstatus"></p>
+    </div>
+    <div class="bar"><input type="search" id="txfind" placeholder="Search this transcript" aria-label="Search this transcript"><span class="muted" id="txcount"></span></div>
+    <div id="txbody"></div>
   </section>
 
   <section class="view" id="v-notes">
@@ -173,9 +198,10 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
         <li><b>Key terms:</b> flip cards for his vocabulary.</li>
         <li><b>His timeline:</b> his version of history across both talks, each event tagged with its talk.</li>
         <li><b>Quiz:</b> check what you remember of what he says.</li>
+        <li><b>Transcripts:</b> load the talks' .txt transcript files and read them in full, sorted under each section, with timestamps and search. Each section on the talks tab then also gets a "Read the transcript of this part" panel.</li>
         <li><b>My notes:</b> all your notes in one place, ready to copy.</li>
       </ul>
-      <p class="muted">Your notes and progress are saved only in the browser you use; they aren't uploaded anywhere. Made by Ether.</p>
+      <p class="muted">Your notes, progress and loaded transcripts are saved only in the browser you use; they aren't uploaded anywhere. Made by Ether.</p>
     </div>
   </section>
 </div></main>
@@ -359,10 +385,65 @@ $('#facets').innerHTML=f;
 
 function renderPick(){
   const T=cur();
-  $('#pick').innerHTML=TALKS.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===T.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)} · ${t.secs.length} sections</span></button>`).join('');
+  $('#pick2').innerHTML=$('#pick').innerHTML=TALKS.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===T.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)} · ${t.secs.length} sections</span></button>`).join('');
   $('#meta').innerHTML=`<a class="chip" href="${yt(T,0)}" target="_blank" rel="noopener">Watch ${esc(T.name.split(' ·')[0])} on YouTube</a>`+T.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
 }
-$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.talk=b.dataset.t;save();renderPick();renderSecs()}});
+for(const el of ['#pick','#pick2'])$(el).addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.talk=b.dataset.t;save();renderPick();renderSecs();renderTX()}});
+
+let TX={};
+try{TX=JSON.parse(localStorage.getItem('bgtx')||'{}')}catch(e){}
+const saveTX=()=>{try{localStorage.setItem('bgtx',JSON.stringify(TX));return true}catch(e){return false}};
+const toSec=t=>t.split(':').reduce((a,b)=>a*60+(+b),0);
+function parseTX(raw){
+  const out=[],re=/\((\d{1,2}(?::\d{2}){1,2})\)\s*/g;let m,last=null;
+  while((m=re.exec(raw))){if(last)last.text=raw.slice(last.end,m.index);last={t:toSec(m[1]),end:re.lastIndex};out.push(last)}
+  if(last)last.text=raw.slice(last.end);
+  return out.map(x=>[x.t,x.text.replace(/\s+/g,' ').trim()]).filter(x=>x[1]);
+}
+function guessTalk(raw){
+  const h=raw.slice(0,300).toLowerCase();
+  if(h.includes('programmable'))return'a';
+  if(h.includes('onetribe')||h.includes('doom or salvation'))return'd';
+  if(h.includes('archons')||h.includes('bases series'))return'c';
+  if(h.includes('demons, a.i')||h.includes('quantum computing, ley'))return'b';
+  return null;
+}
+function addTX(raw,fallback){
+  const rows=parseTX(raw);if(!rows.length)return null;
+  const id=guessTalk(raw)||fallback;TX[id]=rows;return id;
+}
+const sectionRows=(T,i)=>{const a=T.secs[i][0],b=T.secs[i+1]?T.secs[i+1][0]:1e9;return(TX[T.id]||[]).filter(r=>r[0]>=a&&r[0]<b)};
+const hl=(t,q)=>{let h=esc(t);if(q){const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('('+e+')','gi'),'<mark>$1</mark>')}return h};
+const rowHTML=(T,r,q)=>`<div class="txp"><a href="${yt(T,r[0])}" target="_blank" rel="noopener">▶ ${ts(r[0])}</a><p>${hl(r[1],q)}</p></div>`;
+function renderTX(){
+  const T=cur(),q=$('#txfind').value.trim(),ql=q.toLowerCase(),rows=TX[T.id];
+  const loaded=TALKS.filter(t=>TX[t.id]).map(t=>t.name.split(' ·')[0]);
+  $('#txstatus').textContent=loaded.length?'Loaded: '+loaded.join(', ')+'.':'No transcripts loaded yet.';
+  if(!rows){$('#txbody').innerHTML=`<p class="muted">No transcript loaded for ${esc(T.name)} yet. Load its .txt file above.</p>`;$('#txcount').textContent='';return}
+  let n=0;
+  const html=T.secs.map((s,i)=>{const rs=sectionRows(T,i).filter(r=>!ql||r[1].toLowerCase().includes(ql));n+=rs.length;if(!rs.length)return'';
+    return `<h3><a href="${yt(T,s[0])}" target="_blank" rel="noopener">▶ ${ts(s[0])}</a>${esc(s[1])}</h3>`+rs.map(r=>rowHTML(T,r,q)).join('')}).join('');
+  $('#txcount').textContent=q?n+' matching passages':rows.length+' passages';
+  $('#txbody').innerHTML=`<div class="txs">${html||'<p class="muted">Nothing in this transcript matches that.</p>'}</div><div class="row"><button class="btn" id="txremove" type="button">Remove this transcript</button></div>`;
+}
+$('#txfind').addEventListener('input',renderTX);
+$('#txfile').addEventListener('change',async e=>{
+  const got=[],failed=[];
+  for(const f of e.target.files){const raw=await f.text();const id=addTX(raw,null);if(id)got.push(id);else failed.push(f.name)}
+  const same=got.length&&got.every(x=>x===got[0]);
+  if(got.length){st.talk=got[got.length-1];save()}
+  const ok=saveTX();
+  renderPick();renderSecs();renderTX();
+  let msg=$('#txstatus').textContent;
+  if(failed.length)msg+=' Couldn\'t read '+failed.join(', ')+': no "(00:01)" timestamps found, or the talk wasn\'t recognised.';
+  if(!ok)msg+=' This browser refused to save them, so they\'ll be gone after you close the page.';
+  $('#txstatus').textContent=msg;e.target.value='';
+});
+$('#pastebtn').addEventListener('click',()=>{$('#pastebox').hidden=!$('#pastebox').hidden});
+$('#pasteadd').addEventListener('click',()=>{const raw=$('#pastetx').value;const id=addTX(raw,cur().id);
+  if(!id){$('#txstatus').textContent='No "(00:01)" style timestamps found in the pasted text.';return}
+  st.talk=id;save();saveTX();$('#pastetx').value='';$('#pastebox').hidden=true;renderPick();renderSecs();renderTX()});
+$('#txbody').addEventListener('click',e=>{if(e.target.id==='txremove'){delete TX[cur().id];saveTX();renderTX();renderSecs()}});
 
 function renderSecs(){
   const T=cur(),q=$('#find').value.trim().toLowerCase();
@@ -373,7 +454,8 @@ function renderSecs(){
       <div class="per">${/^The host/.test(s[1])?'From the host':'Per Harald Kautz-Vella'}</div><h3>${esc(s[1])}</h3><ul>${s[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
       ${s[3]?`<div class="mn"><b>${s[3].startsWith('Note for study')?'':'Mainstream note: '}</b>${esc(s[3])}</div>`:''}
       <div class="row"><label class="tog"><input type="checkbox" data-d="${k}"${st.done[k]?' checked':''}> Studied</label>
-      <textarea data-n="${k}" placeholder="Your notes on this section" aria-label="Notes for ${esc(s[1])}">${esc(st.notes[k]||'')}</textarea></div></div></article>`}).join('')||'<p class="muted">No section in this talk mentions that. Try another word, or switch talks.</p>';
+      <textarea data-n="${k}" placeholder="Your notes on this section" aria-label="Notes for ${esc(s[1])}">${esc(st.notes[k]||'')}</textarea></div>
+      ${TX[T.id]?(()=>{const rs=sectionRows(T,i);return rs.length?`<details class="txd"><summary>Read the transcript of this part (${rs.length} passages)</summary>${rs.map(r=>rowHTML(T,r,'')).join('')}</details>`:''})():''}</div></article>`}).join('')||'<p class="muted">No section in this talk mentions that. Try another word, or switch talks.</p>';
   prog();
 }
 function prog(){const T=cur();const n=T.secs.filter((s,i)=>st.done[T.id+i]).length;$('#pbar').style.width=(n/T.secs.length*100)+'%';$('#ptext').textContent=n+' of '+T.secs.length+' sections studied in '+T.name}
@@ -408,11 +490,11 @@ function notesText(){return noted().map(x=>`${x.T.name} · ${ts(x.s[0])} ${x.s[1
 function renderNotes(){const N=noted();$('#allnotes').innerHTML=N.length?N.map(x=>`<div class="sec"><a class="t" href="${yt(x.T,x.s[0])}" target="_blank" rel="noopener">▶ ${ts(x.s[0])}</a><div><div class="per">${esc(x.T.name)}</div><h3>${esc(x.s[1])}</h3><p style="white-space:pre-wrap;margin:0">${esc(x.n)}</p></div></div>`).join(''):'<p class="muted">No notes yet. Write under any section in "The talks" and it shows up here.</p>'}
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(notesText()||'No notes yet');$('#copied').textContent='Copied'}catch(e){$('#copied').textContent='Copy was blocked here; select the text and copy instead.'}});
 
-const views=['talk','terms','timeline','quiz','notes','about'];
+const views=['talk','terms','timeline','quiz','transcripts','notes','about'];
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'talk';
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='notes')renderNotes();}
+  if(v==='notes')renderNotes();if(v==='transcripts')renderTX();}
 window.addEventListener('hashchange',route);
 applyHide();renderPick();renderSecs();renderQ();route();
 }
