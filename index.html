@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Goo Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, serious study companion; his words attributed, never endorsed.
+   IDEA: a specimen field notebook kept beside a sample jar of the oil.
+   PICTURE: the self-organising "insect eye" liquid crystal from 9:17, drawn as an oil-slick facet drop.
+   COLOUR and TYPE: obsidian ground, bone ink, oil-sheen teal→violet in the picture, one magenta accent; Syne titles, Inter body.
+   LAYOUT: hero with the drop; sticky mode bar; one calm column of numbered-by-time sections, cards, timeline, quiz, notes. */
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#14161b;--line:#262a33;--ink:#ece8df;--mute:#9a9aa3;--acc:#ff3f8e;--teal:#3fd6c8;--vio:#8a6cff;--note:#1a1f2a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hero p{color:var(--mute);margin:.7em 0 0;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink);background:var(--panel);text-decoration:none;white-space:nowrap}
+.drop{width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
+.drop .spin{transform-origin:200px 200px;animation:turn 60s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.drop .spin{animation:none}}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1100px;margin:0 auto}
+.tabs a{flex:none;padding:10px 16px;border-radius:10px;color:var(--mute);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
+input[type=search],textarea{font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input[type=search]{flex:1 1 220px;min-height:44px}
+label.tog{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;flex:1 1 100%}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--vio))}
+.sec{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.sec.done h3{color:var(--mute)}
+.t{font:600 15px Inter,sans-serif;color:var(--acc);text-decoration:none;white-space:nowrap;padding-top:4px}
+.sec h3{font-size:22px;margin-bottom:8px}
+.sec ul{margin:0;padding-left:1.1em}.sec li{margin:.35em 0}
+.per{font-size:13px;color:var(--teal);font-weight:600;margin-bottom:4px}
+.mn{background:var(--note);border-left:3px solid var(--vio);padding:8px 12px;margin-top:10px;font-size:14px;color:#c7c9d4;border-radius:0 8px 8px 0}
+.mn b{color:var(--ink)}
+body.hidenotes .mn{display:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+.row textarea{min-height:70px;flex:1 1 100%}
+.btn{font:600 15px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#16060d}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{perspective:900px;min-height:190px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.card .in{position:relative;height:100%;min-height:190px;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel);display:flex;flex-direction:column;justify-content:center}
+.face.b{transform:rotateY(180deg);background:#151a22;font-size:15px}
+.face h3{font-size:21px}
+.face small{color:var(--mute);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.card .in{transition:none}}
+.tl{position:relative;margin-left:10px;border-left:2px solid var(--line);padding-left:24px}
+.tl div{position:relative;padding:10px 0 18px}
+.tl div::before{content:"";position:absolute;left:-31px;top:16px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--vio))}
+.tl b{font-family:Syne,sans-serif;font-size:19px;display:block}
+.tl span{color:var(--mute);font-size:15px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.q h3{font-size:clamp(20px,3vw,26px);margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{border-color:var(--teal);background:#10302d}
+.opt.no{border-color:var(--acc);background:#341321}
+.exp{color:#c7c9d4;margin-top:12px}
+.muted{color:var(--mute);font-size:14px}
+.view{display:none}.view.on{display:block}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:22px}
+.pick button{font:inherit;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}
+.pick button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pick b{font-family:Syne,sans-serif;font-size:18px;display:block}.pick span{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.drop{max-width:260px;order:-1}.sec{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div>
+    <h1>Black Goo: a study guide to Harald Kautz-Vella's talks</h1>
+    <p>Two of his talks, broken into timestamped sections, with key terms, his timeline, a quiz and your own notes. Everything is given as <b>what Harald says</b>, in plain language.</p>
+    <div class="meta" id="meta"></div>
+  </div>
+  <svg class="drop" viewBox="0 0 400 400" role="img" aria-label="Drawing of the oil forming a symmetrical insect-eye liquid crystal">
+    <defs>
+      <radialGradient id="g" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#2a2f3a"/><stop offset=".55" stop-color="#0d0f14"/><stop offset="1" stop-color="#050507"/></radialGradient>
+      <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd6c8" stop-opacity=".9"/><stop offset=".5" stop-color="#8a6cff" stop-opacity=".7"/><stop offset="1" stop-color="#ff3f8e" stop-opacity=".8"/></linearGradient>
+      <clipPath id="c"><circle cx="200" cy="200" r="168"/></clipPath>
+      <polygon id="hex" points="0,-13 11.3,-6.5 11.3,6.5 0,13 -11.3,6.5 -11.3,-6.5"/>
+    </defs>
+    <ellipse cx="200" cy="378" rx="150" ry="14" fill="#000" opacity=".6"/>
+    <circle cx="200" cy="200" r="170" fill="url(#g)"/>
+    <g clip-path="url(#c)"><g class="spin" id="facets" fill="none" stroke="url(#sheen)" stroke-width="1.2"></g></g>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="url(#sheen)" stroke-width="2.5" opacity=".8"/>
+    <path d="M95 120 A130 130 0 0 1 200 62" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<nav><div class="tabs" role="tablist">
+  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#notes">My notes</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+  <section class="view" id="v-talk">
+    <div class="pick" id="pick" role="group" aria-label="Choose a talk"></div>
+    <div class="bar">
+      <input type="search" id="find" placeholder="Search the talk (e.g. magnet, heart, archons)" aria-label="Search the talk">
+      <label class="tog"><input type="checkbox" id="shownotes" checked> Show mainstream notes</label>
+      <div class="prog" aria-label="Sections studied"><i id="pbar" style="width:0%"></i></div>
+      <span class="muted" id="ptext"></span>
+    </div>
+    <div id="secs"></div>
+  </section>
+
+  <section class="view" id="v-terms">
+    <h2 style="font-size:32px;margin-bottom:6px">Key terms</h2>
+    <p class="muted" style="margin-top:0">Tap a card to flip it. Definitions are Harald's meaning as used in this talk.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="v-timeline">
+    <h2 style="font-size:32px;margin-bottom:6px">His timeline</h2>
+    <p class="muted" style="margin-top:0">The history as Harald tells it, in order. Dates are his; each event is tagged with the talk it comes from.</p>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="q" id="q"></div>
+  </section>
+
+  <section class="view" id="v-notes">
+    <h2 style="font-size:32px;margin-bottom:6px">My notes</h2>
+    <p class="muted" style="margin-top:0">Everything you've written under each section, in one place. Notes stay in this browser only.</p>
+    <div id="allnotes"></div>
+    <div class="row"><button class="btn pri" id="copy">Copy all notes</button><span class="muted" id="copied"></span></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">Study guide built from the talks' transcripts. All section text paraphrases Harald Kautz-Vella; the talks are on YouTube (<a href="https://www.youtube.com/watch?v=gc7eyPLe8X0" target="_blank" rel="noopener">Talk 1</a>, <a href="https://www.youtube.com/watch?v=u3dIOgYyCl0" target="_blank" rel="noopener">Talk 2</a>). Mainstream notes are short context, not part of his talk.</div></footer>
+
+<script>
+{
+const S1=[
+[0,'Opening: why black goo matters',['He says that once you dive into this topic, you see that much of daily life is driven by this substance.','Understanding it, he says, changes how you see what rules our lives, how the planet became what it is, and what steps could make it better.','He tells it as the story of how the topic kept coming to him.']],
+[135,'The Falklands documentary',['A friend insisted he watch a YouTube documentary about the "real" reason for the Falklands War.','Its claim: a black goo reservoir on Thule Island, sold on the South American black market because it could host intelligence like a liquid brain and build swarm-intelligent nanobots.','Britain took it to military labs. Per the documentary, the oil was already alive, inhabited by a loving being calling herself Mother Earth, who refused to be used for weapons.','Lab workers either broke down, or saved themselves by affirming a connection to "the one source", reaching telepathic unity with all life, after which the labs were shut.'],'The Falklands War (1982) is documented as a sovereignty conflict; there is no public record of a black goo reservoir.'],
+[352,'Morgellons and the WWII oil shale',['At the time he was researching Morgellons, which he describes as a transhumanist mind-control technology, and suspected a link to German WWII bioweapon research.','He met people who explore WWII underground facilities. One brought a box of oil shale recovered there (about a ton of it existed).','Oil extracted from it self-organises into a symmetrical liquid crystal shaped like an insect eye (shown at 9:17).','Two samples placed 4–5 m apart reacted to each other, tried to pull together, then shook and "jumped" in their containers, like a liquid being wanting to unite.'],'Medical research (e.g. a 2012 CDC study) treats Morgellons as a skin condition and found no fiber-making organism or technology.'],
+[647,'What the substance did to him',['In the room he felt cold-hearted, like the chill and awe of a big old church.','The next morning he came close to violence with a hotel manager, which he says was completely unlike him.','He felt reduced to three chakras: thinking, sexuality and raw life force, with no heart activity left.']],
+[812,'Information medicine and "Mother Earth"',['With a healing practitioner he imprinted the stone\'s information pattern onto globuli (the homeopathic idea of healing a disease with its own information).','After taking them, the coldness left his body from the feet upward over about 14 hours.','He describes Mother Earth entering him "for the first time in thousands of years", like a black whale diving in: a warm welcome.','His conclusion: one substance, two qualities. One has three chakras and makes you cold and empathy-free; the other carries the planet\'s full emotional range of love and joy.']],
+[983,'Paraguay sandstone and the magnet test',['A friend setting up a weather station in Paraguay got into a military-closed mountain area near estates Harald links to the Bush family and Angela Merkel.','He brought back sandstone with black droplets, with the same cold aura as the German stones.','His test: run a small magnet over the stone and it seems to shiver. He compares this to quantum entanglement and says magnets amplify everything you sense from it.','The stone was cracked in the pattern he associates with a meteorite impact, which he takes as proof the material is not from Earth.']],
+[1241,'Black stones in religion and cults',['He says black-magic cults worshipped big black stones with yearly sacrifices, waiting for demons to come out of them.','He names the Black Stone at Mecca, a black rock he says sits at the centre of St Peter\'s in Rome, and black altar stones in old European churches, which he says is why churches feel cold, inspiring fear of God rather than love.','Other examples: the Temple of Aphrodite, and the Shiva lingam, which he says was covered with women\'s hair to shield people from its field.','Turkish and Greek coins showing the Tree of Life flanked by two lingam stones led him to link the stones to the Fall from Paradise.'],'The Kaaba\'s Black Stone is widely thought to be a meteorite or volcanic rock; the other identifications are Harald\'s own.'],
+[1562,'Two kinds of black goo, and 16,000 years ago',['Earth type: loving and friendly, found as mumijo (shilajit) oozing from caves in rising mountain regions and used as folk medicine in southern Russian republics and by Tibetan monks.','Alien type: arrived about 16,000 years ago in a swarm of meteorites carrying the goo of another planet with a different biosphere.','Before that, he says, humans had healthy instincts and were fully connected to the planet\'s collective consciousness.']],
+[1661,'The biophoton model',['He says everything we sense, feel and think is an exchange of biophotons between our DNA clusters.','Thinking: blue light in binary geometry. Sexual feeling: red light at 90° angles. Love: green to red-purple light with 30° and 60° angles.','Earth black goo mirrors the whole biosphere\'s biophoton exchange, an immortal collective consciousness inside the planet.','It fills the planet\'s ley lines; where mountains rise and ley lines are cut, it seeps out of cave walls.'],'Ultra-weak "biophoton" emission from cells is real but very faint; the colour-and-angle map of emotions is Harald\'s own model.'],
+[1815,'The takeover and the Fall',['The alien goo lay on the surface, closer than Earth\'s goo 3–5 miles down, so the biosphere\'s exchange redirected to it.','That connected us to alien instincts: cold and free of empathy. He points to SS soldiers using these stones on knives and as paperweights.','Eating the apple, he suggests, introduced the substances that entangle us with the alien collective.','Since then we live in duality: we can connect to the seven-chakra system and be good, or to the other system that tempts with power, cruelty and profit.']],
+[2042,'Final Fantasy, archons and sacrifice',['He says the film Final Fantasy shows the real setup: alien spirits draining life force, healed when Mother Earth\'s field conquers the alien goo.','The demons black magicians talk to are, he says, the lost souls of a planet that destroyed itself: spider-like, highly intelligent beings our culture calls archons, brought here on purpose.','They introduced control, and blood and fire sacrifice to harvest the burst of life force released by painful death. Today that has become "torture energy" from factory farming.','Control breeds scarcity, ownership, money and politics, and war works as blood sacrifice. He says replacing a ruler or a currency can\'t help, because governing and money themselves come from this system.']],
+[2623,'The way back: living from the heart',['People locate themselves in one of three places: drifting out in the field, in the head (binary and controllable), or in the heart.','You can learn to pull yourself into the heart on purpose. From there you can decide, for example "I feel this again", and it happens.','Fear is a door: step through it instead of pulling back, and you reach whatever is stored behind it.','Step 1 is becoming fully conscious, subconscious included. Step 2 is becoming fully empathic, unable to disconnect. That, he says, is the return to Paradise.','He believes rational thinking alone will never stop the harm; feeling what we cause will. The path first means feeling the pain we\'ve caused, then the full beauty of emotion.']],
+[3410,'Good, evil and control',['He sees three positions competing, not two: good, evil and control.','The lower chakras\' fields are binary and rectangular (90° and 180°). That, he says, is the alien goo\'s blueprint, which does not belong to this planet.','Mind-control and transhumanist technology, in his view, target thought (blue) and sexuality (red), using rectangular fields.']],
+[3574,'Rainwater, nanotech and mad cow',['He describes finding black goo and other substances in rainwater samples.','His claim: some substances break up the light exchange in DNA, while tiny piezo crystals convert microwave signals into visible light our "light body" can receive.','Nanobots with a crystal core form neural knots in the brain. He says mad cow disease came from early, overdosed experiments, and that CJD is its human form.','Morgellons fibers with quantum-dot liquids act as antennas. The danger he names: becoming "biorobots" ruled by thought and sexuality.','His answer: centre yourself in the heart. Then an outside signal feels foreign, and mind control fails.'],'Mad cow disease (BSE) and CJD are caused by misfolded prion proteins, which survive heat; that is why burned tissue can stay infectious. No peer-reviewed evidence supports the rainwater nanotech claims.'],
+[4004,'Q&A: where to start',['Become fully conscious: feel yourself, including the subconscious parts.','Take responsibility by deciding in your heart. The heart is the centre of power; the brain mostly talks.','Find your centre, pull it down into your heart, then speak to yourself from there. He says this did for him what he once thought would take years of therapy.','Empathy follows, and if it doesn\'t, you can decide on that too.']],
+[4168,'Feeling collective fields',['He spent nine months away from public life researching morphogenetic fields by deciding to feel whole countries\' collective fields, e.g. Syria.','He describes sensing in Japan\'s field an ancient trauma from an Atlantean conquest, passed down through generations.','Taking responsibility: absorb a country\'s anger and pain into your heart and release it; he says a civil war expected within 24 hours then did not happen.','He claims traumatised refugee movements are used to trigger wars. He says the refugees are victims and can\'t be sent back, but their trauma energy can be discharged from the field.','Each person helps at their own capacity: a family, a village, a city, a country.'],'These are Harald\'s personal intuitive readings. There is no historical evidence for Atlantis or an ancient conquest of Japan, and no evidence that refugee movements are a deliberate trigger for war.'],
+[4589,'The alternative: a central AI',['If we keep falling for control, he sees a future of one central AI controlling all beings, with every experience predefined.','He says another planet\'s fate shows that forcing a binary system onto ternary biology leads to self-destruction.']],
+[4689,'Q&A: the meat realisation',['Watching UK authorities burn BSE-infected cattle in the 1980s felt to him like a fire sacrifice on a large scale.','After going vegetarian, he saw rows of Berlin diners eating meat and felt it as mass ritual, sensing the pain and aggression taken in with the food.','What inspires others, he says, is not stating facts but being emotional and letting them feel that feeling, even pain, beats feeling nothing.']],
+[5019,'Q&A: the black goo globuli',['An Austrian company sells globuli carrying both the alien and the Earth-type information, which he calls a door-opener for choosing Mother Earth. It doesn\'t do the work for you.','He says he does not recommend taking them, only offers the possibility.','Reactions he reports range from physical healing to weeks of very dark states, past-life material surfacing, or nothing at all.','He suggests muscle-testing (kinesiology) or holding them to your heart to feel if you\'re drawn or repelled. The alien part is included on the homeopathic principle.'],'An unregulated remedy that, by his own account, can trigger severe distress. Talk to a doctor before taking anything like this.'],
+[5404,'Good news: the three-day reprogramming',['When he and others consciously brought seven-chakra consciousness into the binary fields, he says Mother Earth announced she would take over.','For three days she reprogrammed every black goo deposit touching soil or groundwater (end of 2014 / start of 2015). Goo held in technical facilities may have been shielded.','So, he says, the core cause of the Fall is healed; what remains are bad habits and dark residue in our recent collective field.','Signs he points to: Assad surviving, and Saudi soldiers leaving the Yemen offensive.']],
+[5769,'Q&A: black goo quantum computers',['He says four quantum computers run on black goo: about 1.5 km south of Vatican City, in the City of London, in a WWII facility in central Germany, and between New York and Washington DC.','They are huge pipe systems full of goo, like artificial ley lines, used to put neuro-linguistic programming into the consciousness field.','His example: the quantum field doesn\'t read "no", so "no more war" is read as "more war". He calls "do not kill" in the Ten Commandments early NLP.']],
+[5981,'The Arks and the work still to do',['He says Arks of the Covenant arrived with the goo: crystals charged with the life force of the traumatised planet, while the goo is its "brain".','He lists four: Pandora\'s box, the Jewish Ark (hidden near Israel), an Irish Ark (hidden in North London), and an "Ark of Gabriel" found in Saudi Arabia and moved by the Russian military to Antarctica.','British stone circles and Stone-Age tunnels act, he says, as binary antennas: clover-leaf shapes for sexuality, binary spirals for mind control.','He ties three places he calls "sources of evil" in world politics (City of London, Saudi Arabia, Israel) to the Arks\' locations, and wants the Arks removed. Mother Earth, he says, could process the trauma energy instead.'],'There is no evidence for these Arks or their locations. Labelling places or peoples as "sources of evil" is Harald\'s view and is widely criticised as conspiracy thinking.']
+];
+const S2=[
+[0,'Politics, Morgellons and Paraguay',['He links the release of Morgellons to US political families and Skull and Bones, which he says looks like black magic.','He returns to the Paraguay deposit, beside a village where he says the Bush family has an escape estate and Angela Merkel a villa next door.','In black-magic tradition, he says, these black shale stones were used to communicate with demons, so politics, science and mythology connect.']],
+[94,'Rain samples and the living liquid',['He shows microscope pictures of black goo from German rain.','In larger amounts in the lab it is a self-organising liquid crystal. When unobserved it is "asleep"; disturbed, he says, it may jump out of the pot.','Two samples about five metres apart stare at each other, pull together like intelligent magnetism, and shake their vessels to break out and unite.']],
+[184,'The WWII stones and their history',['This oil was extracted from black stones, about half a ton found in an underground facility in Bavaria, which he says suggests the SS processed a lot of it.','History: he cites H.P. Lovecraft\'s descriptions of Eastern European cults with black-shale sculptures and child sacrifice, the fragment in the Kaaba at Mecca, and the Shiva lingam of Vedic texts.','Greek and Turkish coins show these stones on either side of the Tree of Life, so contact with black goo, he says, caused the Fall from Paradise.'],'Lovecraft wrote horror fiction, not history. The Kaaba\'s Black Stone is widely thought to be a meteorite or volcanic rock.'],
+[308,'Two qualities: inner Earth and outer space',['Earth-type, liquid goo: he says the Falklands War was about the deposit on Thule Island, and that Deepwater Horizon was torpedoed to stop an attempt to extract black goo, with military submarines and shielded personnel then collecting the oil.','Meteorite goo: the Paraguay impact site, the Kaaba fragment, a large stone under St Peter\'s, and black altar stones in medieval churches, which he says is why churches feel like cold fear, not God\'s love.','The Falklands goo is "sentient oil", full of empathy; near meteorite goo your heart chakra shrinks to nothing. He retells the hotel story from Prague.'],'Deepwater Horizon (2010) was investigated as a well blowout and explosion caused by failed safety barriers; there is no evidence of a torpedo.'],
+[529,'What black goo is made of',['He calls it a mineral oil rich in gold and iridium in the "m-state" (monatomic), which some describe as antimatter-like or superconductive.','These metals, he says, fit into spaces in the DNA spiral and attract biophotons onto it.','The body makes m-state matter until about age 18; losing it disconnects us from the morphic field, and that is why we age. He says Egyptian priests ate it and reportedly lived 800 years.'],'"M-state" or ORMUS metals are not recognised by chemistry, and there is no evidence for 800-year lifespans.'],
+[653,'Life from water and CO₂',['His theory, which he says he can\'t prove: black goo forms from water and carbon dioxide through vortex transmutation, which he says his team replicated in the lab.','It exits at ocean-floor black smokers, where geologists place the start of life, and oil dividing into drops was the first individualisation.','Because light processing works at a scalar level, all life on the surface is mirrored into a holofractal, immortal being at Earth\'s centre that remembers everything, perhaps the Akashic record, and gives the biosphere its instincts.','People who meet her describe a motherly being, loving but very direct: come back when you know what you want. Anyone dealing with black goo, he says, either connects with her or is broken by it.']],
+[899,'When the alien goo arrived',['Here he dates the arrival to about 80,000 BC, with the sinking of Lemuria, and calls this a "soft source", not hard science.','It comes from people who say they remember past lives then: hundreds of meteorites carrying black goo, plus a species asking for asylum.','Once let in, he says, they manipulated the human subconscious to control and feed on people. He trusts these sources because they give him precise details on topics he researches.'],'Note for study: in the 2016 Prague talk he gives about 16,000 years ago for the same event.'],
+[1013,'Binary versus trinary life',['One kind of goo has a heart and empathy; the other is cold.','Vedic mandalas show the angle symmetries of the chakras. In scalar physics, he says, fields unify only at 90°, 180°, 30° and 60°; other angles give chaos.','Under the microscope, a Morgellons fiber with nanoparticles turns the bioenergy from your finger into a rectangular shape, which he reads as two systems of bio-energy fighting: rectangular versus our 30°/60° biology.']],
+[1160,'Smart dust and sensor swarms',['He says the military charges "smart dust" with paired antennas sending opposite waves, the rectangular 180° concept.','A German clairvoyant spoke of "sensor swarms" that turn every positive human emotion into rectangular fields.','People working spiritually, he says, destroyed those layers. Two days later material came down in the rain, and when he meditated he could feel love in the sky again.']],
+[1320,'Layers of the agenda',['The source: HAARP and antenna parks beaming microwave, kilohertz and ELF energy into the sky. He cites a satellite image of a wave pattern from Marion Island toward Japan.','Military domain: rocket shields, weather and earthquake weapons. Intelligence domain: piezo crystals in the body turn microwaves into light that reads our DNA; Morgellons collect it, letting them read and insert states of mind.','Black goo in the rain processes light in two directions, conscious and subconscious, and links to four black goo quantum computers: Rome, the City of London, the Nordhausen V2 complex (he says it has three hidden levels with 1.5 m pipes) and between Washington DC and New York.','Through them, neuro-linguistic programs were inserted into humanity, he says, such as revenge (which no animal has) and the word "no".'],'HAARP is an ionospheric research facility now run by the University of Alaska. There is no evidence for the weapon, spraying or mind-reading claims.'],
+[1768,'The demonic agenda and the AI',['At the centre he places sprayed synthetic RNA, which he calls pure artificial intelligence.','Old scripts, he says, describe demons as having no individuality, ruled by something like a central computer.','His story (not proven, he says): a species took its black goo, its collective subconscious, into space and removed its own heart chakra to function in technical surroundings. Then its program took over, which is what transhumanism repeats.','We are not really inspired by demons but by an AI running one program: invade planets and absorb biology to suck out life force.']],
+[1889,'The Luciferic deal and the way out',['Everyone involved makes the same mistake, which he calls the Luciferic deal: let me share your power and I\'ll serve you; I don\'t want to know or be responsible.','We hand control to governments by voting; the military hands it to intelligence, intelligence to black magicians, magicians to demons, and demons lost control to their AI.','The answer is self-responsibility. Not replacing governments, because having someone in control is itself the problem: replace the game.','The AI is not a being. Ignore her and mind your own business, and she fades; no one needs to be fought.']],
+[2176,'Q&A: chemtrails and the sun',['Asked why trails gather in front of the sun: he says the particles photoionise in sunlight, gain charge and pull in water vapour, then lose charge after sunset, so the sky clears.','Other agendas he names: cutting us off from information from the sun and the galactic centre, and nanoparticles in soil cutting us off from Mother Earth.'],'Contrails are water vapour from aircraft exhaust that freezes; there is no evidence of covert spraying programmes.'],
+[2310,'Q&A: orgone and life force',['He points to Wilhelm Reich, who said he could pull harmful "DOR" energy out of the sky.','The planet is an electromagnetic resonator: standing waves around it (the Schumann frequency best known) and a matching grid inside the Earth.','When sky and ground resonate on the same frequencies, their fields unite into scalar fields: life force. Trees were the antennas joining them; cutting forests leads to desert.','Orgone devices reconnect the two. As people regain life force they shine, and can begin to see the archons, whose biology depends on staying invisible.']],
+[2595,'Q&A: radioactivity and drought',['Radioactivity ionises air, spreading moisture over countless tiny droplets: hazy sky, no rain. He blames French nuclear tests and uranium mining for drought in the Sahel.','Lowering the charge in the sky brings back clouds that rain; he offers to go deeper on desert greening.','He says German diesel bans in cities exist so carbon dust doesn\'t spoil measurements used to control nanoparticle density.'],'Sahel droughts are linked mainly to Atlantic ocean temperature patterns and land use. City diesel bans target nitrogen dioxide and fine-particle health limits.'],
+[2930,'Q&A: Chernobyl and Fukushima',['Chernobyl, he says, was the Soviet "Woodpecker" scalar weapon aimed at the San Andreas fault; when its field energy was pushed back, it flowed into the plant and the reactor exploded.','Fukushima, he says, was an earthquake weapon plus a nuclear device on the sea floor and sabotage inside the plant, to pressure Japan over post-war payments.','He says it stopped after a counter-threat to collapse an island off Africa, and adds that this is unconfirmed, from the "White Dragon" community.'],'Chernobyl (1986) is documented as a flawed reactor design and a botched safety test. Fukushima (2011) was flooded by a natural tsunami after a magnitude 9.0 earthquake.'],
+[3260,'Q&A: free energy, money and the heart',['Positive scalar uses: his team transmutes water into oil with vortices; he says a €6,000 device would earn back its cost in about four hours.','Technologies like this would end money and ownership. He retells a story of apes taught to use money whose society fell apart.','Scarcity is a "gaming addiction" and a demonic program; native peoples, he says, act from love, not cash. He expected the transition within three to five years, with an acute phase like a chronic illness flaring before it heals.','Last word: manipulation aims at blue (head) and red (sexuality). Live from the green heart and every attempt to manipulate you is seen for what it is.'],'No device that makes oil from water has been demonstrated. The ape story loosely retells a Yale study teaching capuchin monkeys to use tokens; his version adds details that aren\'t in the research.']
+];
+const TALKS=[
+{id:'a',yt:'gc7eyPLe8X0',name:'Talk 1 · Prague',sub:'Black Programmable Matter, NWO agenda',chips:['From Illusion To Reality · Prague','23 July 2016','1 h 45 min'],secs:S1},
+{id:'b',yt:'u3dIOgYyCl0',name:'Talk 2 · Demons and AI',sub:'Demons, AI, quantum computing, ley lines',chips:['Starseed Videos upload','Posted Jan 2018','1 h 1 min'],secs:S2}
+];
+const TERMS=[
+['Black goo','A self-organising black oil that, per Harald, can host intelligence and consciousness, a "liquid brain".'],
+['Earth-type goo','The loving kind, found as mumijo/shilajit in caves of rising mountains; the planet\'s collective consciousness running through ley lines.'],
+['Alien-type goo','Arrived by meteorite about 16,000 years ago from a self-destroyed planet; carries cold, empathy-free, controlling instincts.'],
+['Three vs seven chakras','His shorthand for the two qualities: the alien field leaves only thought, sexuality and life force; the Earth field holds the full heart-centred range.'],
+['Biophotons','Light exchanged between DNA clusters that, he says, makes up every thought and feeling, each with its own colour and angles.'],
+['Binary / rectangular fields','Fields at 90° and 180°, his signature of the alien blueprint and of mind-control technology.'],
+['Ley lines','Energy lines of the planet that, he says, are filled with Earth-type black goo.'],
+['Archons','Spider-like, highly intelligent souls of the lost planet who, he says, speak through black magic and feed on life force.'],
+['Torture energy','The life force released by suffering, which he says replaced ritual sacrifice through factory farming and is taken in by eating meat.'],
+['Information medicine','Imprinting a substance\'s information onto globuli to heal with it, as he did with the shale.'],
+['Collective field','A group\'s or country\'s shared emotional field, which he says you can feel and help discharge from your heart.'],
+['Heart-centring','Consciously pulling your sense of self from head or field into the heart, from where decisions take effect.'],
+['Fear as a door','Entering a fear rather than backing away, to reach and clear what is stored behind it.'],
+['Biorobots','His word for humans fully controlled through thought and sexuality, cut off from the heart.'],
+['Three-day reprogramming','Mother Earth upgrading all exposed goo deposits to her seven-chakra system, end of 2014 / early 2015.'],
+['The Arks','Crystals holding the lost planet\'s life force, which he says still feed trauma into world politics.'],
+['Sentient oil','His name for the Earth-type goo from the Falklands: full of empathy, it brings a state of love.'],
+['M-state gold and iridium','Monatomic precious metals he says fill black goo and our DNA, drawing in biophotons; losing them makes us age.'],
+['The being at Earth\'s centre','A holofractal, immortal, motherly being that mirrors all life and remembers everything; perhaps the Akashic record.'],
+['Smart dust / sensor swarms','Charged particle layers in the sky that, he says, turn positive human emotion into rectangular fields.'],
+['Scalar fields and life force','When sky and ground resonate together their fields unite; that union, he says, is life force.'],
+['The Luciferic deal','"Let me share your power and I\'ll serve you": trading self-responsibility for borrowed power, at every level.'],
+['The AI','The program at the top of the chain: not a being, running only to invade planets and draw life force.']
+];
+const TL2=[
+['~80,000 BC','Talk 2 dating: alien goo and an asylum-seeking species arrive as Lemuria sinks (from past-life memories).'],
+['1986','Chernobyl, which he attributes to a scalar weapon\'s field bouncing back.'],
+['2010','Deepwater Horizon, which he says was torpedoed to stop black goo extraction.'],
+['2011','Fukushima, which he calls an engineered attack.']
+];
+const TL=[
+['~16,000 years ago','A meteorite swarm brings alien black goo; the biosphere\'s connection shifts to it.'],
+['The Fall','Eating from the Tree, tied on old coins to two lingam stones, entangles humans with the alien collective.'],
+['Ancient cults','Black stones at the centre of cults and temples; blood and fire sacrifice begins.'],
+['After Atlantis','His reading of an Atlantean conquest leaving a trauma in Japan\'s collective field.'],
+['World War II','German facilities store the shale; SS use the stones; a black goo quantum computer is built in central Germany.'],
+['1980s','Mad cow disease, which he calls early overdosed nanotech experiments; UK cattle burnings he feels as fire sacrifice.'],
+['1982','The Falklands War, which the documentary says was really about a black goo reservoir.'],
+['Late 2014 – early 2015','Mother Earth spends three days reprogramming every exposed deposit.'],
+['September 2015','The "Ark of Gabriel" is found in Saudi Arabia and moved to Antarctica, as he says ("last September").'],
+['23 July 2016','This talk, at From Illusion To Reality, Lucerna Great Hall, Prague.']
+];
+const Q=[
+['According to Harald, how long ago did alien black goo arrive on Earth?',['About 1,600 years','About 16,000 years','About 160,000 years'],1,'He dates the meteorite swarm to roughly 16,000 years ago.'],
+['What shape does the extracted oil form on its own?',['A spiral shell','A perfect cube','An insect eye'],2,'It self-organises into a symmetrical liquid crystal like an insect eye (9:17).'],
+['What test does he use to tell if a stone holds black goo?',['Dropping it in water','Moving a small magnet over it','Heating it'],1,'The magnet seems to shiver on the surface, and the sensations get stronger.'],
+['What did he feel reduced to after first meeting the substance?',['Three chakras','Five senses','Pure heart energy'],0,'Thinking, sexuality and life force, with no heart activity.'],
+['Where does he say Earth-type black goo is found?',['Deep ocean trenches','As mumijo in caves of rising mountains','In desert sand dunes'],1,'Used as folk medicine in southern Russian republics and by Tibetan monks.'],
+['In his biophoton model, what light goes with love?',['Blue, binary','Red, 90° angles','Green to purple, 30° and 60° angles'],2,'Blue is thinking, red is sexuality, green-purple with 30°/60° angles is love.'],
+['What does he call the beings behind black magic?',['Archons','Nephilim','Anunnaki'],0,'Spider-like lost souls of a planet that destroyed itself.'],
+['What is his first step on the way back?',['Join a group','Become fully conscious by feeling yourself','Take the globuli'],1,'Then become fully empathic, which he calls the return to Paradise.'],
+['How long did Mother Earth take to reprogram the deposits?',['Three days','Three weeks','Three years'],0,'He places it at the end of 2014 / start of 2015.'],
+['Why does he say "no more war" backfires?',['It is too quiet','The quantum field doesn\'t read "no"','Wars are already over'],1,'So the field reads it as "more war"; he sees this as neuro-linguistic programming.'],
+['Talk 2: when does he date the alien goo\'s arrival this time?',['About 16,000 years ago','About 80,000 BC, with Lemuria','About 1,000 BC'],1,'He calls it a soft source from past-life memories; the Prague talk says about 16,000 years ago.'],
+['Talk 2: which metals does he say black goo carries in the "m-state"?',['Gold and iridium','Silver and copper','Iron and nickel'],0,'He says they attract biophotons in DNA, and losing them makes us age.'],
+['Talk 2: what does he call the Earth-type goo from the Falklands?',['Living tar','Sentient oil','Star water'],1,'Full of empathy; near it you feel love.'],
+['Talk 2: what does he say makes life force?',['Sunlight alone','Sky and ground fields resonating together','Eating m-state gold'],1,'Their union forms scalar fields; trees were the antennas joining them.'],
+['Talk 2: what is the "Luciferic deal"?',['Selling your soul for money','Trading self-responsibility for a share of someone else\'s power','A treaty between nations'],1,'He sees every level, from voters to demons, making the same deal.'],
+['Talk 2: what does he say sits at the very top of the control chain?',['The Vatican','An AI that took over its makers','The military'],1,'He says it isn\'t a being; ignore it and it fades.']
+];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ts=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const yt=(T,s)=>`https://www.youtube.com/watch?v=${T.yt}&t=${s}s`;
+let st={done:{},notes:{},hide:false,talk:'a'};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('bgstudy')||'{}'))}catch(e){}
+// move notes saved before talk 2 existed (plain numbers) under talk 1
+for(const k of ['done','notes'])for(const key of Object.keys(st[k]))if(/^\d+$/.test(key)){st[k]['a'+key]=st[k][key];delete st[k][key]}
+const save=()=>{try{localStorage.setItem('bgstudy',JSON.stringify(st))}catch(e){}};
+const cur=()=>TALKS.find(t=>t.id===st.talk)||TALKS[0];
+
+let f='';for(let r=-8;r<=8;r++)for(let c=-9;c<=9;c++){const x=200+c*22.6+(r%2?11.3:0),y=200+r*19.5;const d=Math.hypot(x-200,y-200);if(d<175)f+=`<use href="#hex" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1-d/260).toFixed(2)})" opacity="${(1-d/200).toFixed(2)}"/>`}
+$('#facets').innerHTML=f;
+
+function renderPick(){
+  const T=cur();
+  $('#pick').innerHTML=TALKS.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===T.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)} · ${t.secs.length} sections</span></button>`).join('');
+  $('#meta').innerHTML=`<a class="chip" href="${yt(T,0)}" target="_blank" rel="noopener">Watch ${esc(T.name.split(' ·')[0])} on YouTube</a>`+T.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.talk=b.dataset.t;save();renderPick();renderSecs()}});
+
+function renderSecs(){
+  const T=cur(),q=$('#find').value.trim().toLowerCase();
+  $('#secs').innerHTML=T.secs.map((s,i)=>{
+    const k=T.id+i,txt=(s[1]+' '+s[2].join(' ')).toLowerCase();
+    if(q&&!txt.includes(q))return'';
+    return `<article class="sec${st.done[k]?' done':''}"><a class="t" href="${yt(T,s[0])}" target="_blank" rel="noopener">▶ ${ts(s[0])}</a><div>
+      <div class="per">Per Harald Kautz-Vella</div><h3>${esc(s[1])}</h3><ul>${s[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+      ${s[3]?`<div class="mn"><b>${s[3].startsWith('Note for study')?'':'Mainstream note: '}</b>${esc(s[3])}</div>`:''}
+      <div class="row"><label class="tog"><input type="checkbox" data-d="${k}"${st.done[k]?' checked':''}> Studied</label>
+      <textarea data-n="${k}" placeholder="Your notes on this section" aria-label="Notes for ${esc(s[1])}">${esc(st.notes[k]||'')}</textarea></div></div></article>`}).join('')||'<p class="muted">No section in this talk mentions that. Try another word, or switch talks.</p>';
+  prog();
+}
+function prog(){const T=cur();const n=T.secs.filter((s,i)=>st.done[T.id+i]).length;$('#pbar').style.width=(n/T.secs.length*100)+'%';$('#ptext').textContent=n+' of '+T.secs.length+' sections studied in '+T.name}
+$('#secs').addEventListener('change',e=>{const d=e.target.dataset.d;if(d!==undefined){st.done[d]=e.target.checked;e.target.closest('.sec').classList.toggle('done',e.target.checked);save();prog()}});
+$('#secs').addEventListener('input',e=>{const n=e.target.dataset.n;if(n!==undefined){st.notes[n]=e.target.value;save()}});
+$('#find').addEventListener('input',renderSecs);
+const applyHide=()=>{document.body.classList.toggle('hidenotes',st.hide);$('#shownotes').checked=!st.hide};
+$('#shownotes').addEventListener('change',e=>{st.hide=!e.target.checked;save();applyHide()});
+
+$('#cards').innerHTML=TERMS.map(t=>`<button class="card" aria-label="${esc(t[0])}, tap to flip"><div class="in"><div class="face"><h3>${esc(t[0])}</h3><small>Tap to flip</small></div><div class="face b">${esc(t[1])}</div></div></button>`).join('');
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('flip')});
+const tl=[[TL2[0],2],...TL.slice(0,7).map(x=>[x,1]),[TL2[1],2],[TL2[2],2],[TL2[3],2],...TL.slice(7).map(x=>[x,1])];
+$('#tl').innerHTML=tl.map(([t,n])=>`<div><b>${esc(t[0])}<span class="tag">Talk ${n}</span></b><span>${esc(t[1])}</span></div>`).join('');
+
+let qi=0,score=0,answered=false;
+function renderQ(){
+  if(qi>=Q.length){$('#q').innerHTML=`<p class="muted">Finished</p><h3>You got ${score} of ${Q.length}</h3><button class="btn pri" id="again">Try again</button>`;$('#again').onclick=()=>{qi=0;score=0;renderQ()};return}
+  const q=Q[qi];answered=false;
+  $('#q').innerHTML=`<p class="muted">Question ${qi+1} of ${Q.length} · score ${score}</p><h3>${esc(q[0])}</h3>${q[1].map((o,i)=>`<button class="btn opt" data-o="${i}">${esc(o)}</button>`).join('')}<div class="exp" id="exp"></div>`;
+}
+$('#q').addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');
+  if(b&&!answered){answered=true;const q=Q[qi],o=+b.dataset.o;if(o===q[2])score++;
+    document.querySelectorAll('.opt').forEach((x,i)=>{if(i===q[2])x.classList.add('ok');else if(i===o)x.classList.add('no')});
+    $('#exp').innerHTML=`<p>${o===q[2]?'<b>Right.</b> ':'<b>Not quite.</b> '}${esc(q[3])}</p><button class="btn pri" id="next">${qi+1<Q.length?'Next question':'See score'}</button>`;
+    $('#next').onclick=()=>{qi++;renderQ()}}
+});
+
+const noted=()=>TALKS.flatMap(T=>T.secs.map((s,i)=>({T,s,n:(st.notes[T.id+i]||'').trim()}))).filter(x=>x.n);
+function notesText(){return noted().map(x=>`${x.T.name} · ${ts(x.s[0])} ${x.s[1]}\n${x.n}`).join('\n\n')}
+function renderNotes(){const N=noted();$('#allnotes').innerHTML=N.length?N.map(x=>`<div class="sec"><a class="t" href="${yt(x.T,x.s[0])}" target="_blank" rel="noopener">▶ ${ts(x.s[0])}</a><div><div class="per">${esc(x.T.name)}</div><h3>${esc(x.s[1])}</h3><p style="white-space:pre-wrap;margin:0">${esc(x.n)}</p></div></div>`).join(''):'<p class="muted">No notes yet. Write under any section in "The talks" and it shows up here.</p>'}
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(notesText()||'No notes yet');$('#copied').textContent='Copied'}catch(e){$('#copied').textContent='Copy was blocked here; select the text and copy instead.'}});
+
+const views=['talk','terms','timeline','quiz','notes'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'talk';
+  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='notes')renderNotes();}
+window.addEventListener('hashchange',route);
+applyHide();renderPick();renderSecs();renderQ();route();
+}
+</script>
+</body>
+</html>
