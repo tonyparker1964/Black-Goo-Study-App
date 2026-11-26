@@ -17,7 +17,7 @@ Notes, progress and settings are saved in the browser (localStorage) only.
 
 ## Live app
 
-https://tonyparker1964.github.io/black-goo-study-app/ (works once GitHub Pages is on: Settings → Pages → Deploy from a branch → `main`, `/ (root)`)
+https://tonyparker1964.github.io/Black-Goo-Study-App/
 
 ## Run it
 
