@@ -80,8 +80,9 @@ body.hidenotes .mn{display:none}
 .load b{display:block;font-family:Syne,sans-serif;font-size:19px}.load span{display:block;margin-top:2px}
 label.btn{display:inline-flex;align-items:center}
 .txs h3{font-size:21px;margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-.txs h3 a{font:600 15px Inter,sans-serif;color:var(--acc);text-decoration:none;margin-right:10px}
+.txs h3 a,.txs h3 span{font:600 15px Inter,sans-serif;color:var(--acc);text-decoration:none;margin-right:10px}
 .txp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;margin:0 0 10px;max-width:78ch}
+.txp span{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:2px}
 .txp a{font-size:14px;color:var(--teal);text-decoration:none;white-space:nowrap;padding-top:2px}
 .txp p{margin:0;color:#d6d3cb}
 mark{background:#ff3f8e55;color:var(--ink);border-radius:3px}
@@ -104,8 +105,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <body>
 <header class="band hero">
   <div>
-    <h1>Black Goo: a study guide to Harald Kautz-Vella's talks</h1>
-    <p>Four of his talks and interviews, broken into timestamped sections, with key terms, his timeline, a quiz and your own notes. Everything is given as <b>what Harald says</b>, in plain language.</p>
+    <h1>Black Goo: a study guide to the talks</h1>
+    <p>Four talks and interviews with Harald Kautz-Vella and a Galactic History episode, broken into timestamped sections, with key terms, a timeline, a quiz, transcripts and your own notes. Everything is given as <b>what each speaker says</b>, in plain language.</p>
     <div class="meta" id="meta"></div>
   </div>
   <svg class="drop" viewBox="0 0 400 400" role="img" aria-label="Drawing of the oil forming a symmetrical insect-eye liquid crystal">
@@ -124,7 +125,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </header>
 
 <nav><div class="tabs" role="tablist">
-  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">His timeline</a><a href="#quiz">Quiz</a><a href="#transcripts">Transcripts</a><a href="#notes">My notes</a><a href="#about">About</a>
+  <a href="#talk">The talks</a><a href="#terms">Key terms</a><a href="#timeline">Timeline</a><a href="#quiz">Quiz</a><a href="#transcripts">Transcripts</a><a href="#notes">My notes</a><a href="#about">About</a>
 </div></nav>
 
 <main class="band"><div class="wrap">
@@ -146,8 +147,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
   </section>
 
   <section class="view" id="v-timeline">
-    <h2 style="font-size:32px;margin-bottom:6px">His timeline</h2>
-    <p class="muted" style="margin-top:0">The history as Harald tells it, in order. Dates are his; each event is tagged with the talk it comes from.</p>
+    <h2 style="font-size:32px;margin-bottom:6px">Timeline</h2>
+    <p class="muted" style="margin-top:0">The history as told in the talks, in order. Dates are the speakers'; each event is tagged with the talk it comes from.</p>
     <div class="tl" id="tl"></div>
   </section>
 
@@ -182,13 +183,14 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     </div>
     <div class="about">
       <h3>What it is</h3>
-      <p>Black Goo Study is a study companion for four talks and interviews with Harald Kautz-Vella, a German researcher who describes himself as an independent scientific researcher. It turns each long talk into short sections you can read, search, tick off and take notes on, with a link from every section straight to that moment in the video.</p>
+      <p>Black Goo Study is a study companion for four talks and interviews with Harald Kautz-Vella and one Galactic History episode, a German researcher who describes himself as an independent scientific researcher. It turns each long talk into short sections you can read, search, tick off and take notes on, with a link from every section straight to that moment in the video.</p>
       <h3>The talks</h3>
       <ul>
         <li><a href="https://www.youtube.com/watch?v=gc7eyPLe8X0" target="_blank" rel="noopener">Talk 1 · Prague</a>: "Black Programmable Matter – Black Goo, NWO-Agenda", From Illusion To Reality conference, Lucerna Great Hall, Prague, 23 July 2016 (1 h 45 min).</li>
         <li><a href="https://www.youtube.com/watch?v=u3dIOgYyCl0" target="_blank" rel="noopener">Talk 2 · Demons and AI</a>: "Black Goo – Demons, A.I, Quantum Computing, Ley Lines", uploaded by Starseed Videos in January 2018 (1 h 1 min).</li>
         <li><a href="https://www.youtube.com/watch?v=9hNHlRvms_8" target="_blank" rel="noopener">Talk 3 · Archons</a>: "Harald Kautz Vella (Black Goo) A.I., Archons (Bases Series w Miles Johnston)", uploaded by Cosmic Revelations in November 2016 (2 h 10 min). Its second half repeats Talk 2.</li>
         <li><a href="https://www.youtube.com/watch?v=_G__ygcu9GA" target="_blank" rel="noopener">Talk 4 · AI doom or salvation?</a>: "ONEtribe '26 | AI Doom or Salvation? Ft. Harald Kautz", a conversation with the One New Earth Tribe host, October 2026 (1 h 45 min). The host's own views are marked as his.</li>
+        <li>Talk 5 · Tiamat: "Galactic History Part 5: Destruction Of Tiamat And Black Goo", a narrated episode from a Galactic History series (about 9 min), not by Harald. Its sections are marked "Per the Galactic History series".</li>
       </ul>
       <h3>How it's written</h3>
       <p>Every section is a plain-language paraphrase of what Harald says, marked "Per Harald Kautz-Vella". The app presents his ideas; it doesn't claim they're true. Where a claim touches documented events or established science, a short mainstream note gives that context. Turn the notes off with "Show mainstream notes" on the talks tab.</p>
@@ -196,7 +198,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
       <ul>
         <li><b>The talks:</b> pick a talk, read a section, tap the time to watch that part, then tick "Studied" and add notes.</li>
         <li><b>Key terms:</b> flip cards for his vocabulary.</li>
-        <li><b>His timeline:</b> his version of history across both talks, each event tagged with its talk.</li>
+        <li><b>Timeline:</b> the history as told across the talks, each event tagged with its talk.</li>
         <li><b>Quiz:</b> check what you remember of what he says.</li>
         <li><b>Transcripts:</b> load the talks' .txt transcript files and read them in full, sorted under each section, with timestamps and search. Each section on the talks tab then also gets a "Read the transcript of this part" panel.</li>
         <li><b>My notes:</b> all your notes in one place, ready to copy.</li>
@@ -286,11 +288,20 @@ const S4=[
 [5533,'Q&A: being wrong',['A longtime student asks if they\'ve realised they were wrong about anything.','The host embraces being wrong and describes finding a rage-filled shadow part of himself.','Harald prefers "twisted" to "wrong": behaviours are survival programs. His mix of fierce independence and instant intimacy hurt partners; when he finds the bug, he changes.'],'The questioner mentions doubting that viruses exist. Viruses have been isolated, imaged and genetically sequenced for decades.'],
 [5952,'Q&A: deepfakes and fake news',['The host says news has always been agenda-driven; find your inner authority.','Harald: listen and see with your heart. AI-made music can trigger the emotional body but not the heart; listen until you\'re disgusted, then go back to real music. False news never comes from a heart-based place.','The host closes on an Elon Musk prediction that personal AI will replace apps, which he thinks will separate the heart-connected from the rest.']]
 ];
+const S5=[
+[0,'Tiamat, the ocean world',['This is chapter 10 of the series, "The Trap at Tiamat". While Atlantis and Lemuria were fighting on Earth, events elsewhere in the solar system were about to change everything.','Between Mars and Jupiter orbited Tiamat, a huge planet almost entirely covered by ocean, shining in the light of the young Sun.']],
+[56,'Black goo as the planet\'s lifeblood',['Deep inside Tiamat was the biological substance now called black goo. In its natural state, the episode says, it wasn\'t negative.','It was a living medium carrying information and energy through the planet and linking its ecosystems, like a circulatory or nervous system for a whole world.','Reptilian factions in the Orion conflicts had studied it and believed that, removed from the planet\'s regulating system, it could be manipulated for other purposes.']],
+[137,'The decoy signal',['A powerful signal began broadcasting from deep inside Tiamat, looking like advanced technology buried under the ocean.','It drew the Taygetans, a Pleiadian human society descended from Lyrian refugees who settled in the Taygeta star system after the fall of Vega, known for investigating such signals.','The signal was a deliberate decoy, sent by the reptilian factions to lure explorers in and turn Tiamat into a flashpoint between powerful factions.']],
+[227,'The battle and the shattering',['As Taygetan ships arrived, other fleets tied to the Orion conflicts converged, and the exploration became a massive battle.','Weapons that bend gravitational fields and release enormous energy were used, and one struck Tiamat itself.','The planet shattered. Water, rock and gas exploded into space, and the fragments spread out to become the asteroid belt.'],'The asteroid belt\'s total mass is only about 3% of the Moon\'s, far too little to be a destroyed planet. Models show Jupiter\'s gravity kept a planet from forming there.'],
+[323,'Black goo turned negative',['Torn from the planet that regulated it, the substance became unstable and changed.','Carried inward on meteor fragments and in clouds of dust and ice, some reached Earth and settled into small deposits.','Cut off from its planet, it had become corrupted: the form later known as negative black goo.']],
+[402,'Floods and the fall of Atlantis and Lemuria',['Debris pounded Mars, which began losing much of its atmosphere. Water and ice from Tiamat\'s oceans struck Earth\'s seas and raised enormous tidal waves.','Already weakened by war, Atlantis and Lemuria were hit by earthquakes, volcanoes and floods: the Lemurian landmass in the Pacific broke apart and Atlantis\'s island cities were swamped.','Survivors scattered, carrying fragments of knowledge into later cultures. The episode says the event reshaped the solar system and echoed through human history for thousands of years.'],'Mars lost most of its atmosphere over billions of years, mainly to the solar wind. There is no geological evidence for Atlantis or Lemuria.']
+];
 const TALKS=[
 {id:'a',yt:'gc7eyPLe8X0',name:'Talk 1 · Prague',sub:'Black Programmable Matter, NWO agenda',chips:['From Illusion To Reality · Prague','23 July 2016','1 h 45 min'],secs:S1},
 {id:'b',yt:'u3dIOgYyCl0',name:'Talk 2 · Demons and AI',sub:'Demons, AI, quantum computing, ley lines',chips:['Starseed Videos upload','Posted Jan 2018','1 h 1 min'],secs:S2},
 {id:'c',yt:'9hNHlRvms_8',name:'Talk 3 · Archons',sub:'A.I. and archons, Bases series with Miles Johnston',chips:['Bases series with Miles Johnston','Posted Nov 2016','2 h 10 min'],secs:S3},
-{id:'d',yt:'_G__ygcu9GA',name:'Talk 4 · AI doom or salvation?',sub:'ONEtribe \'26 conversation on AI',chips:['One New Earth Tribe conversation','Posted Oct 2026','1 h 45 min'],secs:S4}
+{id:'d',yt:'_G__ygcu9GA',name:'Talk 4 · AI doom or salvation?',sub:'ONEtribe \'26 conversation on AI',chips:['One New Earth Tribe conversation','Posted Oct 2026','1 h 45 min'],secs:S4},
+{id:'e',yt:'',search:'Galactic History Part 5 Destruction Of Tiamat And Black Goo',by:'Per the Galactic History series',name:'Talk 5 · Tiamat',sub:'Galactic History Part 5, a narrated episode (not Harald)',chips:['Galactic History series','Part 5 (chapter 10)','About 9 min'],secs:S5}
 ];
 const TERMS=[
 ['Black goo','A self-organising black oil that, per Harald, can host intelligence and consciousness, a "liquid brain".'],
@@ -323,6 +334,9 @@ const TERMS=[
 ['Synthetic spiritual intelligence','The host\'s term for a programmed non-material intelligence, a thought-form made in the astral realm.'],
 ['The identification trap','Treating an AI\'s output as your own discovery, which he says pulls you into the binary realm.'],
 ['Fear bubbles','Layers of the self, each sealed by fear from a trauma, dissolved by affirming that the danger is past.'],
+['Tiamat','In the Galactic History episode: an ocean planet between Mars and Jupiter, shattered in battle to form the asteroid belt.'],
+['Taygetans','Pleiadian humans from the Taygeta system, descended from Lyrian refugees; lured to Tiamat by a decoy signal.'],
+['Negative black goo','The episode\'s name for black goo corrupted after being torn from Tiamat\'s living system.'],
 ['Pleroma','The divine, never-repeating creative stream that, he says, AI can only reach through captured soul substance.']
 ];
 const TL2=[
@@ -367,12 +381,16 @@ const Q=[
 ['Talk 4: what does Harald say the demiurge is?',['A friendly guide','A depleted, traumatised planetary consciousness','A computer program'],1,'He equates it with Satan; mental-only and binary, like computer AI.'],
 ['Talk 4: what is the "identification trap"?',['Using AI at all','Claiming an AI\'s output as your own discovery','Trusting the news'],1,'Identifying with a binary result moves you into the binary realm, he says.'],
 ['Talk 4: what happened after his long AI session on physics?',['He felt his brain was a "fried egg" for weeks','He won a prize','He stopped sleeping'],0,'His lesson: take it in small doses and rest.'],
-['Talk 4: what does he say happens if the human soul substance leaves an AI?',['It gets smarter','It implodes within seconds','It becomes human'],1,'No echo sustains itself without spirit bringing in energy, he says.']
+['Talk 4: what does he say happens if the human soul substance leaves an AI?',['It gets smarter','It implodes within seconds','It becomes human'],1,'No echo sustains itself without spirit bringing in energy, he says.'],
+['Talk 5: what was black goo on Tiamat originally, per the episode?',['A weapon','The planet\'s living lifeblood, not negative','A kind of fuel'],1,'It carried information and energy through the planet like a nervous system.'],
+['Talk 5: who was lured to Tiamat by the decoy signal?',['The Taygetans','The Archons','The Atlanteans'],0,'Pleiadian humans known for investigating unusual signals.'],
+['Talk 5: what does the episode say the shattered planet became?',['The Moon','The asteroid belt','Mars\'s moons'],1,'Its fragments spread between Mars and Jupiter.']
 ];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ts=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-const yt=(T,s)=>`https://www.youtube.com/watch?v=${T.yt}&t=${s}s`;
+const yt=(T,s)=>T.yt?`https://www.youtube.com/watch?v=${T.yt}&t=${s}s`:`https://www.youtube.com/results?search_query=${encodeURIComponent(T.search||T.name)}`;
+const tA=(T,sec,cls)=>T.yt?`<a${cls?` class="${cls}"`:''} href="${yt(T,sec)}" target="_blank" rel="noopener">▶ ${ts(sec)}</a>`:`<span${cls?` class="${cls}"`:''} title="Timestamp in the video">${ts(sec)}</span>`;
 let st={done:{},notes:{},hide:false,talk:'a'};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem('bgstudy')||'{}'))}catch(e){}
 // move notes saved before talk 2 existed (plain numbers) under talk 1
@@ -386,7 +404,7 @@ $('#facets').innerHTML=f;
 function renderPick(){
   const T=cur();
   $('#pick2').innerHTML=$('#pick').innerHTML=TALKS.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===T.id}"><b>${esc(t.name)}</b><span>${esc(t.sub)} · ${t.secs.length} sections</span></button>`).join('');
-  $('#meta').innerHTML=`<a class="chip" href="${yt(T,0)}" target="_blank" rel="noopener">Watch ${esc(T.name.split(' ·')[0])} on YouTube</a>`+T.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+  $('#meta').innerHTML=`<a class="chip" href="${yt(T,0)}" target="_blank" rel="noopener">${T.yt?'Watch':'Find'} ${esc(T.name.split(' ·')[0])} on YouTube</a>`+T.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
 }
 for(const el of ['#pick','#pick2'])$(el).addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.talk=b.dataset.t;save();renderPick();renderSecs();renderTX()}});
 
@@ -402,6 +420,7 @@ function parseTX(raw){
 }
 function guessTalk(raw){
   const h=raw.slice(0,300).toLowerCase();
+  if(h.includes('tiamat'))return'e';
   if(h.includes('programmable'))return'a';
   if(h.includes('onetribe')||h.includes('doom or salvation'))return'd';
   if(h.includes('archons')||h.includes('bases series'))return'c';
@@ -414,7 +433,7 @@ function addTX(raw,fallback){
 }
 const sectionRows=(T,i)=>{const a=T.secs[i][0],b=T.secs[i+1]?T.secs[i+1][0]:1e9;return(TX[T.id]||[]).filter(r=>r[0]>=a&&r[0]<b)};
 const hl=(t,q)=>{let h=esc(t);if(q){const e=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('('+e+')','gi'),'<mark>$1</mark>')}return h};
-const rowHTML=(T,r,q)=>`<div class="txp"><a href="${yt(T,r[0])}" target="_blank" rel="noopener">▶ ${ts(r[0])}</a><p>${hl(r[1],q)}</p></div>`;
+const rowHTML=(T,r,q)=>`<div class="txp">${tA(T,r[0])}<p>${hl(r[1],q)}</p></div>`;
 function renderTX(){
   const T=cur(),q=$('#txfind').value.trim(),ql=q.toLowerCase(),rows=TX[T.id];
   const loaded=TALKS.filter(t=>TX[t.id]).map(t=>t.name.split(' ·')[0]);
@@ -422,7 +441,7 @@ function renderTX(){
   if(!rows){$('#txbody').innerHTML=`<p class="muted">No transcript loaded for ${esc(T.name)} yet. Load its .txt file above.</p>`;$('#txcount').textContent='';return}
   let n=0;
   const html=T.secs.map((s,i)=>{const rs=sectionRows(T,i).filter(r=>!ql||r[1].toLowerCase().includes(ql));n+=rs.length;if(!rs.length)return'';
-    return `<h3><a href="${yt(T,s[0])}" target="_blank" rel="noopener">▶ ${ts(s[0])}</a>${esc(s[1])}</h3>`+rs.map(r=>rowHTML(T,r,q)).join('')}).join('');
+    return `<h3>${tA(T,s[0])}${esc(s[1])}</h3>`+rs.map(r=>rowHTML(T,r,q)).join('')}).join('');
   $('#txcount').textContent=q?n+' matching passages':rows.length+' passages';
   $('#txbody').innerHTML=`<div class="txs">${html||'<p class="muted">Nothing in this transcript matches that.</p>'}</div><div class="row"><button class="btn" id="txremove" type="button">Remove this transcript</button></div>`;
 }
@@ -450,8 +469,8 @@ function renderSecs(){
   $('#secs').innerHTML=T.secs.map((s,i)=>{
     const k=T.id+i,txt=(s[1]+' '+s[2].join(' ')).toLowerCase();
     if(q&&!txt.includes(q))return'';
-    return `<article class="sec${st.done[k]?' done':''}"><a class="t" href="${yt(T,s[0])}" target="_blank" rel="noopener">▶ ${ts(s[0])}</a><div>
-      <div class="per">${/^The host/.test(s[1])?'From the host':'Per Harald Kautz-Vella'}</div><h3>${esc(s[1])}</h3><ul>${s[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    return `<article class="sec${st.done[k]?' done':''}">${tA(T,s[0],'t')}<div>
+      <div class="per">${/^The host/.test(s[1])?'From the host':(T.by||'Per Harald Kautz-Vella')}</div><h3>${esc(s[1])}</h3><ul>${s[2].map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
       ${s[3]?`<div class="mn"><b>${s[3].startsWith('Note for study')?'':'Mainstream note: '}</b>${esc(s[3])}</div>`:''}
       <div class="row"><label class="tog"><input type="checkbox" data-d="${k}"${st.done[k]?' checked':''}> Studied</label>
       <textarea data-n="${k}" placeholder="Your notes on this section" aria-label="Notes for ${esc(s[1])}">${esc(st.notes[k]||'')}</textarea></div>
@@ -468,7 +487,8 @@ $('#shownotes').addEventListener('change',e=>{st.hide=!e.target.checked;save();a
 $('#cards').innerHTML=TERMS.map(t=>`<button class="card" aria-label="${esc(t[0])}, tap to flip"><div class="in"><div class="face"><h3>${esc(t[0])}</h3><small>Tap to flip</small></div><div class="face b">${esc(t[1])}</div></div></button>`).join('');
 $('#cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('flip')});
 const T3=[['2003','The year he says the RNA smart-dust system went airborne in Europe.'],['2012','He begins investigating dying crops in Norway.'],['November 2016','Talk 3, the Bases interview, is posted.'],['October 2026','Talk 4, the ONEtribe conversation on AI.']];
-const tl=[[TL2[0],2],...TL.slice(0,7).map(x=>[x,1]),[TL2[1],2],[T3[0],3],[TL2[2],2],[TL2[3],2],[T3[1],3],...TL.slice(7).map(x=>[x,1]),[T3[2],3],[T3[3],4]];
+const T5=['Undated, in the era of Atlantis and Lemuria','Talk 5: Tiamat is destroyed in a battle, corrupted black goo reaches Earth, and floods end Atlantis and Lemuria.'];
+const tl=[[TL2[0],2],[T5,5],...TL.slice(0,7).map(x=>[x,1]),[TL2[1],2],[T3[0],3],[TL2[2],2],[TL2[3],2],[T3[1],3],...TL.slice(7).map(x=>[x,1]),[T3[2],3],[T3[3],4]];
 $('#tl').innerHTML=tl.map(([t,n])=>`<div><b>${esc(t[0])}<span class="tag">Talk ${n}</span></b><span>${esc(t[1])}</span></div>`).join('');
 
 let qi=0,score=0,answered=false;
@@ -487,7 +507,7 @@ $('#q').addEventListener('click',e=>{
 
 const noted=()=>TALKS.flatMap(T=>T.secs.map((s,i)=>({T,s,n:(st.notes[T.id+i]||'').trim()}))).filter(x=>x.n);
 function notesText(){return noted().map(x=>`${x.T.name} · ${ts(x.s[0])} ${x.s[1]}\n${x.n}`).join('\n\n')}
-function renderNotes(){const N=noted();$('#allnotes').innerHTML=N.length?N.map(x=>`<div class="sec"><a class="t" href="${yt(x.T,x.s[0])}" target="_blank" rel="noopener">▶ ${ts(x.s[0])}</a><div><div class="per">${esc(x.T.name)}</div><h3>${esc(x.s[1])}</h3><p style="white-space:pre-wrap;margin:0">${esc(x.n)}</p></div></div>`).join(''):'<p class="muted">No notes yet. Write under any section in "The talks" and it shows up here.</p>'}
+function renderNotes(){const N=noted();$('#allnotes').innerHTML=N.length?N.map(x=>`<div class="sec">${tA(x.T,x.s[0],'t')}<div><div class="per">${esc(x.T.name)}</div><h3>${esc(x.s[1])}</h3><p style="white-space:pre-wrap;margin:0">${esc(x.n)}</p></div></div>`).join(''):'<p class="muted">No notes yet. Write under any section in "The talks" and it shows up here.</p>'}
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(notesText()||'No notes yet');$('#copied').textContent='Copied'}catch(e){$('#copied').textContent='Copy was blocked here; select the text and copy instead.'}});
 
 const views=['talk','terms','timeline','quiz','transcripts','notes','about'];
